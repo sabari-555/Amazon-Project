@@ -149,6 +149,7 @@
 .delivery-option-input {
   margin-left: 0px;
   cursor: pointer;
+  accent-color: rgb(1, 124, 182);
 }
 
 .delivery-option-date {
