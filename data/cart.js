@@ -13,24 +13,24 @@ export function renderLocalstr(){
 }
 export function addToCart(productId){
     let matchingItem;
-      cart.forEach((cartItem) => {
-        if(productId === cartItem.productId){
-          matchingItem = cartItem;
-        }
-      })
-      
-      const selectElement = document.querySelector(`.js-quantity-selector-${productId}`);
-      const selectedQty = Number(selectElement.value);
-      if(matchingItem){
-        matchingItem.quantity += selectedQty;
-      } else{
-        cart.push({
-          productId: productId,
-          quantity : selectedQty,
-          deliveryOptionsId : '1'
-        })  
+    cart.forEach((cartItem) => {
+      if(productId === cartItem.productId){
+        matchingItem = cartItem;
       }
-      renderLocalstr();
+    })
+    
+    const selectElement = document.querySelector(`.js-quantity-selector-${productId}`);
+    const selectedQty = Number(selectElement.value);
+    if(matchingItem){
+      matchingItem.quantity += selectedQty;
+    } else{
+      cart.push({
+        productId: productId,
+        quantity : selectedQty,
+        deliveryOptionsId : '1'
+      })  
+    }
+    renderLocalstr();
   }
 
 export function removeFromCart(productId) {
@@ -53,4 +53,16 @@ export function updateQuantity(productId,newQuantity) {
   })
   matchingItem.quantity = newQuantity;
   renderLocalstr();
+}
+
+export function updateDeliveryOption(productId, deliveryOptionsId) {
+  let matchingItem;
+    cart.forEach((cartItem) => {
+      if(productId === cartItem.productId){
+        matchingItem = cartItem;
+      }
+    });
+    
+    matchingItem.deliveryOptionsId = deliveryOptionsId;
+    renderLocalstr();
 }
