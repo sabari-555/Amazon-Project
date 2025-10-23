@@ -3,6 +3,7 @@ import { products, getProduct} from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import {deliveryOptions, getDeliveryOption} from "../../data/deliveryOptions.js";
+import { renderPaymentSummary } from "./payment-summary.js";
 
 export function renderOrderSummary() {
 
@@ -111,6 +112,7 @@ export function renderOrderSummary() {
             let container = document.querySelector(`.js-cart-container-${productId}`);
             container.remove();
             tolalQty();
+            renderPaymentSummary();
         })
     })
 
@@ -181,11 +183,13 @@ export function renderOrderSummary() {
         })
     })
 
+    //code for shipping cost
     document.querySelectorAll(".js-delivery-option").forEach((element) => {
         element.addEventListener("click", () => {
             const {productId, deliveryOptionsId} = element.dataset;
             updateDeliveryOption(productId, deliveryOptionsId);
             renderOrderSummary();
+            renderPaymentSummary();
         })
     })
 }
