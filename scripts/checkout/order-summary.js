@@ -4,6 +4,7 @@ import { formatCurrency } from "../utils/money.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import {deliveryOptions, getDeliveryOption} from "../../data/deliveryOptions.js";
 import { renderPaymentSummary } from "./payment-summary.js";
+import { renderCheckoutHeader } from "./checkoutHeader.js";
 
 export function renderOrderSummary() {
 
@@ -72,6 +73,7 @@ export function renderOrderSummary() {
         let html ='';
         
         deliveryOptions.forEach((deliveryOption) => {
+            
             const today = dayjs();
             let deliveryDate = today.add(deliveryOption.deliveryDate, 'days');
             const deliveryString =  deliveryDate.format("dddd, MMMM D");
@@ -109,23 +111,26 @@ export function renderOrderSummary() {
         link.addEventListener("click",() => {
             const productId = link.dataset.productId;
             removeFromCart(productId);
-            let container = document.querySelector(`.js-cart-container-${productId}`);
-            container.remove();
-            tolalQty();
+            // let container = document.querySelector(`.js-cart-container-${productId}`);
+            // container.remove();
+            renderCheckoutHeader();
+            renderOrderSummary();
             renderPaymentSummary();
+          
         })
     })
 
-    //checkout total quantity
-    function tolalQty(){
-        let tolQuantity = 0;
-        cart.forEach((item) => {
-            tolQuantity += item.quantity;
-        });
-    document.querySelector(".js-checkout-quantity").innerHTML = `${tolQuantity} items`;
+    //checkout total quantity in header
+    // function tolalQty(){
+    //     let tolQuantity = 0;
+    //     cart.forEach((item) => {
+    //         tolQuantity += item.quantity;
+    //     });
+    // document.querySelector(".js-checkout-quantity").innerHTML = `${tolQuantity} items`;
 
-    }
-    tolalQty();
+    // }
+    // tolalQty();
+    renderCheckoutHeader();
 
     //code for update button
     document.querySelectorAll(".js-update-quantity-link").forEach((updateLink) => {
@@ -154,18 +159,19 @@ export function renderOrderSummary() {
             //change innerHTML of quantity
             let quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
             quantityLabel.innerHTML = newQuantity;
-
+          
             //change innerHTML of checkout tol item in head section
-            tolalQty();
-        
+            renderCheckoutHeader();
+            document.querySelector(`.js-quantity-input-${productId}`).value = "";
         })
+        
         
         //code for input when click enter then save
         let inputEnter = document.querySelector(`.js-quantity-input-${productId}`)
         inputEnter.addEventListener("keydown", (event) => {
-            console.log(event);
+            
             if(event.key === "Enter"){
-                console.log("hi")
+                
                 let remov = document.querySelector(`.js-cart-container-${productId}`);
                 remov.classList.remove("is-editing-quantity");    
             
@@ -178,8 +184,10 @@ export function renderOrderSummary() {
                 quantityLabel.innerHTML = newQuantity;
 
                 //change innerHTML of checkout tol item in head section
-                tolalQty();
+                renderCheckoutHeader();
+                document.querySelector(`.js-quantity-input-${productId}`).value = "";
             }
+            
         })
     })
 

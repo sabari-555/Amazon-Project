@@ -1,6 +1,6 @@
 import { cart } from "../../data/cart.js";
 import { getProduct } from "../../data/products.js";
-import { deliveryOptions, getDeliveryOption } from "../../data/deliveryOptions.js";
+import { deliveryOptions, getDeliveryOption} from "../../data/deliveryOptions.js";
 import {formatCurrency} from "../utils/money.js";
 
 export function renderPaymentSummary() {
@@ -15,11 +15,10 @@ export function renderPaymentSummary() {
     });
    
     const totalBeforeTax = productPriceCents + deliveryPriceCents;
-    console.log(totalBeforeTax)
+    
     const taxCents = totalBeforeTax * 0.1;
-    console.log(taxCents);
+    
     const totalCents = totalBeforeTax + taxCents;
-    console.log(totalCents)
 
     const paymentSummaryHTML = `
         <div class="payment-summary-title">
@@ -27,7 +26,7 @@ export function renderPaymentSummary() {
         </div>
 
         <div class="payment-summary-row">
-        <div>Items (3):</div>
+        <div class="js-items">Items ():</div>
         <div class="payment-summary-money">$${formatCurrency(productPriceCents)}</div>
         </div>
 
@@ -57,4 +56,14 @@ export function renderPaymentSummary() {
     `;
 
     document.querySelector(".js-payment-summary").innerHTML = paymentSummaryHTML;
+
+    function cartQtyItems() {
+        let quantity = 0;
+        cart.forEach((item) => {
+            //console.log(item);
+            quantity += item.quantity;
+        })
+        document.querySelector(".js-items").innerHTML = `Items (${quantity}):`;
+    }
+    cartQtyItems();
 }
