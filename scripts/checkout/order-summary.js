@@ -22,7 +22,9 @@ export function renderOrderSummary() {
         const deliveryString =  deliveryDate.format("dddd, MMMM D");
 
         cartSummaryHTML += `
-        <div id="cart-container" class="cart-item-container js-cart-container-${matchingProduct.id}">
+        <div id="cart-container" class="cart-item-container 
+        js-cart-container-test 
+        js-cart-container-${matchingProduct.id}">
             <div class="delivery-date">
                 Delivery date: ${deliveryString}
             </div>
@@ -38,7 +40,8 @@ export function renderOrderSummary() {
                     <div class="product-price">
                         $${formatCurrency(matchingProduct.priceCents)}
                     </div>
-                    <div class="product-quantity">
+                    <div class="product-quantity 
+                    js-product-quantity-${matchingProduct.id}">
                         <span>
                         Quantity: <span class="quantity-label js-quantity-label-${matchingProduct.id}">${cartItem.quantity}</span>
                         </span>
@@ -50,7 +53,8 @@ export function renderOrderSummary() {
                         class="quantity-input link-primary js-quantity-input-${matchingProduct.id} js-quantity-input"></span>
                         <span class="save-quantity-link link-primary js-save-quantity-link" data-productqty-id = ${matchingProduct.id}
                         >Save</span>
-                        <span class="delete-quantity-link link-primary js-delete-quantity-link" 
+                        <span class="delete-quantity-link link-primary js-delete-quantity-link 
+                        js-delete-quantity-link-${matchingProduct.id}" 
                         data-product-id = ${matchingProduct.id}>
                         Delete
                         </span>
@@ -100,8 +104,7 @@ export function renderOrderSummary() {
                     </div> 
                     `;
         });
-        return html;
-        
+        return html;  
     } 
 
     document.querySelector(".js-order-summary").innerHTML = cartSummaryHTML;

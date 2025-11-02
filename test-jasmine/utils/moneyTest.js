@@ -1,5 +1,5 @@
 import {formatCurrency} from "../../scripts/utils/money.js";
-
+//unit test
 describe("test suite : formatCurrency", () => {
     it("Convert cents into doller", () => {
         expect(formatCurrency(2095)).toEqual("20.95");

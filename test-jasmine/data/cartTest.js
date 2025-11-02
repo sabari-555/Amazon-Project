@@ -1,5 +1,6 @@
 import { cart, loadFromStorage } from "../../data/cart.js";
 
+//unit test
 describe("Test Suite : addToCart", () => {
     it("Add an existing product to the cart", () => {
         spyOn(localStorage, "setItem");

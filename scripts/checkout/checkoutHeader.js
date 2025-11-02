@@ -5,5 +5,5 @@ export function renderCheckoutHeader() {
     cart.forEach(item => {
         quantity += item.quantity;
     });
-    document.querySelector(".js-checkout-quantity").innerHTML = quantity;
+    document.querySelector(".js-checkout-quantity").innerHTML = `${quantity} items`;
 }
