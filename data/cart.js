@@ -72,6 +72,9 @@ export function updateDeliveryOption(productId, deliveryOptionsId) {
       }
     });
     
+    if(!matchingItem){
+      return
+    }
     matchingItem.deliveryOptionsId = deliveryOptionsId;
     renderLocalstr();
 }
