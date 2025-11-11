@@ -58,6 +58,35 @@ class Clothing extends Product{
     `;
   };
 }
+/** 
+ * instead of using new Date() we use dayjs() because it has extra features.
+ * below is build in class
+const date = new Date();
+console.log(date);
+console.log(date.toLocaleTimeString());
+**/
+
+/*
+class Object2 {
+  a = 2;
+  b = this.a;
+}
+const no = new Object2();
+console.log(no)
+
+function logThis() {
+  console.log(this)
+}
+logThis();
+logThis.call("hii");
+
+const object3 = {
+  method() {
+    console.log(this)
+  }
+};
+object3.method();
+*/
 
 export const products = [
   {
