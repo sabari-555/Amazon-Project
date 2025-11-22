@@ -78,3 +78,18 @@ export function updateDeliveryOption(productId, deliveryOptionsId) {
     matchingItem.deliveryOptionsId = deliveryOptionsId;
     renderLocalstr();
 }
+
+
+export function loadCart(fun) {
+  const xhr = new XMLHttpRequest();
+
+  xhr.addEventListener('load', () => {
+    xhr.response;
+    console.log("load Cart");
+
+    fun();
+  })
+
+  xhr.open('GET', 'https://supersimplebackend.dev/products');
+  xhr.send();
+}
