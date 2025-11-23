@@ -8,13 +8,21 @@ import { loadCart } from "../data/cart.js";
 
 async function loadPage() {
     
-    await loadProductsFetch();
+    try {
+        //throw "error1";
 
-    await new Promise((resolve) => {
-        loadCart(() => {
-            resolve();
-        });
-    })
+        await loadProductsFetch();
+
+        await new Promise((resolve, reject) => {
+            //throw "error3";
+            loadCart(() => {
+                //reject("error5")
+                resolve();
+            });
+        })
+    } catch(error) {
+        console.log("Unexpected error. please try again later");
+    }
     
     renderOrderSummary();
     renderPaymentSummary();
