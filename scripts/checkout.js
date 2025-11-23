@@ -6,6 +6,22 @@ import { loadCart } from "../data/cart.js";
 //import '../data/car.js';
 //import '../data/backEnd.js';
 
+async function loadPage() {
+    
+    await loadProductsFetch();
+
+    await new Promise((resolve) => {
+        loadCart(() => {
+            resolve();
+        });
+    })
+    
+    renderOrderSummary();
+    renderPaymentSummary();
+}
+loadPage()
+
+/*
 //Promise has another feature, we can run multiple promise using .all([])
 Promise.all([
     // new Promise((resolve) => {
@@ -25,6 +41,7 @@ Promise.all([
     renderOrderSummary();
     renderPaymentSummary();
 })
+*/
 
 //instead of using callBack we use Promise
 /*
