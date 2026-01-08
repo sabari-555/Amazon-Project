@@ -93,3 +93,14 @@ export function loadCart(fun) {
   xhr.open('GET', 'https://supersimplebackend.dev/products');
   xhr.send();
 }
+
+export async function loadCartFetch() {
+  
+  const response = await fetch('https://supersimplebackend.dev/products');
+  const text = await response.text();
+  console.log(text);
+  return text;
+
+}
+
+loadCartFetch();
